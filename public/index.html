@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <h1>Service health</h1>
+        <p class="muted" id="data-line">Loading…</p>
+      </div>
+    </header>
+
+    <!-- Not scoped by the filters: always the latest week, every service. -->
+    <section class="attention" id="attention" aria-labelledby="attention-title">
+      <div class="section-head">
+        <h2 id="attention-title">Needs attention</h2>
+        <p class="muted" id="attention-window"></p>
+      </div>
+      <div id="attention-items"></div>
+    </section>
+
+    <form class="filters" id="filters" aria-label="Filters">
+      <label class="field">
+        <span>Service</span>
+        <select id="service"><option value="all">All services</option></select>
+      </label>
+      <fieldset class="field">
+        <legend>Period</legend>
+        <div class="segmented" id="presets">
+          <button type="button" data-days="7">Last 7 days</button>
+          <button type="button" data-days="14">Last 14 days</button>
+          <button type="button" data-days="all">All 30 days</button>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>From</span>
+        <input type="date" id="from" required>
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input type="date" id="to" required>
+      </label>
+      <p class="muted compare-note" id="compare-note"></p>
+    </form>
+
+    <div id="scoped">
+      <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+      <section class="card" aria-labelledby="chart-title">
+        <div class="card-head">
+          <div>
+            <h2 id="chart-title">By day</h2>
+            <p class="muted" id="chart-sub"></p>
+          </div>
+          <div class="segmented" id="metric" role="group" aria-label="Chart metric">
+            <button type="button" data-metric="p95">p95 latency</button>
+            <button type="button" data-metric="errorRate">Error rate</button>
+            <button type="button" data-metric="requests">Requests</button>
+            <button type="button" data-metric="cost">Spend</button>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <details class="table-view">
+          <summary>Show these values as a table</summary>
+          <div class="scroll" id="chart-table"></div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="services-title">
+        <div class="card-head">
+          <div>
+            <h2 id="services-title">Services</h2>
+            <p class="muted" id="services-sub">Select a service to focus on it.</p>
+          </div>
+          <label class="search">
+            <span class="sr-only">Find a service</span>
+            <input type="search" id="search" placeholder="Find a service or region" autocomplete="off">
+          </label>
+        </div>
+        <div class="scroll"><table class="services" id="services-table"></table></div>
+      </section>
+    </div>
+
+    <section class="card notes" id="data-notes" aria-labelledby="notes-title">
+      <details id="notes">
+        <summary><h2 id="notes-title">Data notes</h2> <span class="muted" id="notes-sub"></span></summary>
+        <ul id="notes-list"></ul>
+      </details>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
